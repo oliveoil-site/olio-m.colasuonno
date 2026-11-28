@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azienda agricola bio Michele Colasuonno | Olio Extravergine d'Oliva Biologico</title>
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        oliveDark: '#273018',
+                        earthDark: '#24170f',
+                        gold: '#d4af37',
+                        goldWarm: '#c59b27',
+                        goldLight: '#f3e5ab',
+                        cream: '#f8f5ee',
+                        warmGray: '#d2cbc0',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Sfondo sfumato dal verde oliva scuro al marrone profondo */
+        body {
+            background: linear-gradient(145deg, #273018 0%, #252414 48%, #24170f 100%);
+            background-attachment: fixed;
+            color: #f8f5ee;
+            min-height: 100vh;
+        }
+
+        /* Pannelli Dark Glassmorphism */
+        .glass-panel {
+            background: rgba(24, 21, 15, 0.56);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        .glass-panel-strong {
+            background: rgba(20, 17, 12, 0.84);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            box-shadow: 0 24px 50px -12px rgba(0, 0, 0, 0.72);
+        }
+
+        .glass-card {
+            background: linear-gradient(160deg, rgba(39, 48, 24, 0.42) 0%, rgba(22, 17, 12, 0.72) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(212, 175, 55, 0.52);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Scrollbar personalizzata */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1a150f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(212, 175, 55, 0.4);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(212, 175, 55, 0.7);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-gold selection:text-earthDark">
+
+    <!-- ==================== HEADER FISSO ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-panel-strong border-b border-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-3">
+                <!-- Nome Azienda & Riferimento WhatsApp -->
+                <a href="#top" class="flex items-center gap-3 min-w-0 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-gold to-goldWarm text-earthDark flex items-center justify-center shrink-0 shadow-lg group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-seedling text-xl"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="font-serif text-base sm:text-xl font-bold tracking-wide text-cream leading-tight truncate">
+                                Azienda agricola bio Michele Colasuonno
+                            </span>
+                            <span class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-oliveDark/90 border border-gold/40 text-goldLight text-[11px] font-semibold whitespace-nowrap">
+                                <i class="fa-brands fa-whatsapp text-emerald-400"></i> WhatsApp +393395622678
+                            </span>
+                        </div>
+                        <p class="text-xs text-warmGray/80 truncate">Olio Extravergine d'Oliva Biologico Pugliese</p>
+                    </div>
+                </a>
+
+                <!-- Navigazione Desktop -->
+                <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-warmGray">
+                    <a href="#catalogo" class="hover:text-gold transition-colors">Catalogo</a>
+                    <a href="#storia" class="hover:text-gold transition-colors">La Nostra Storia</a>
+                    <a href="#contatti" class="hover:text-gold transition-colors">Contatti</a>
+                </nav>
+
+                <!-- Pulsante Carrello -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <button type="button" id="openCartBtn" onclick="toggleCart(true)"
+                            class="relative inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-gold to-goldWarm text-earthDark font-bold text-sm shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+                        <i class="fa-solid fa-basket-shopping text-base"></i>
+                        <span class="hidden sm:inline">Carrello</span>
+                        <span id="headerCartBadge"
+                              class="inline-flex items-center justify-center min-w-[1.5rem] h-6 px-1.5 rounded-full bg-earthDark text-gold text-xs font-extrabold">
+                            0
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SEZIONE HERO ==================== -->
+    <section id="top" class="relative pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden">
+        <!-- Bagliori cromatici di sfondo senza fotografie -->
+        <div class="absolute inset-0 z-0 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl"></div>
+            <div class="absolute bottom-0 right-0 w-[28rem] h-[28rem] rounded-full bg-oliveDark/50 blur-3xl"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Pannello principale -->
+                <div class="lg:col-span-7 glass-panel rounded-3xl p-7 sm:p-10 lg:p-12">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-oliveDark/90 border border-gold/40 text-goldLight text-xs font-semibold uppercase tracking-wider mb-6">
+                        <i class="fa-solid fa-leaf text-gold"></i>
+                        100% Agricoltura Biologica Certificata • Puglia
+                    </div>
+
+                    <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-cream leading-tight mb-6">
+                        L'Oro Verde dell'<span class="text-gold italic">Azienda agricola bio Michele Colasuonno</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-warmGray leading-relaxed mb-8">
+                        Dagli uliveti biologici della nostra terra nasce un olio extravergine d'oliva spremuto a freddo entro poche ore dalla raccolta. Profumi autentici, ricchezza di polifenoli e tracciabilità diretta dal produttore alla tua tavola.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                        <a href="#catalogo"
+                           class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-gold to-goldWarm text-earthDark font-bold text-base shadow-xl hover:brightness-110 transition-all">
+                            <span>Scopri il Listino Olio EVO</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <a href="#storia"
+                           class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl glass-panel hover:border-gold/60 text-cream font-semibold text-base transition-all">
+                            <span>La Nostra Storia</span>
+                        </a>
+                    </div>
+
+                    <!-- Punti di forza -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-6 mt-9 pt-8 border-t border-gold/20 text-center sm:text-left">
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-gold">100% Bio</p>
+                            <p class="text-xs text-warmGray mt-0.5">Senza pesticidi</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-gold">A Freddo</p>
+                            <p class="text-xs text-warmGray mt-0.5">Estrazione controllata</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-xl sm:text-2xl font-bold text-gold">3 Profili</p>
+                            <p class="text-xs text-warmGray mt-0.5">Fruttato, Intenso, Delicato</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card laterale vettoriale -->
+                <div class="lg:col-span-5">
+                    <div class="glass-panel rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+                        <div class="absolute -top-12 -right-12 w-44 h-44 rounded-full bg-gold/10 blur-2xl pointer-events-none"></div>
+                        <div class="relative rounded-2xl bg-gradient-to-b from-oliveDark/50 via-earthDark/80 to-earthDark border border-gold/25 p-6 sm:p-8 flex flex-col items-center text-center">
+                            <!-- Emblema vettoriale minimalista -->
+                            <svg viewBox="0 0 160 160" class="w-36 h-36 sm:w-44 sm:h-44 mb-5 drop-shadow-[0_12px_22px_rgba(0,0,0,0.6)]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="80" cy="80" r="68" stroke="#d4af37" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                <circle cx="80" cy="80" r="56" fill="#273018" fill-opacity="0.55" stroke="#d4af37" stroke-opacity="0.5" stroke-width="1.5"/>
+                                <path d="M46 106 Q78 72 114 48" stroke="#84cc16" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M62 90 C50 86, 46 76, 56 72 C64 76, 65 84, 62 90 Z" fill="#84cc16"/>
+                                <path d="M82 72 C74 60, 78 48, 88 50 C92 58, 88 67, 82 72 Z" fill="#bef264"/>
+                                <path d="M96 62 C106 62, 114 68, 108 76 C100 76, 96 69, 96 62 Z" fill="#84cc16"/>
+                                <path d="M80 78 C69 93, 69 107, 80 113 C91 107, 91 93, 80 78 Z" fill="#d4af37" stroke="#f3e5ab" stroke-width="1.5"/>
+                                <path d="M76 96 C75 101, 77 105, 80 107" stroke="#fef08a" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+
+                            <p class="text-xs uppercase tracking-widest text-gold font-bold">Ordine Diretto su WhatsApp</p>
+                            <h2 class="font-serif text-xl sm:text-2xl font-bold text-cream mt-1">
+                                Azienda agricola bio Michele Colasuonno
+                            </h2>
+                            <p class="text-xs sm:text-sm text-warmGray mt-2 leading-relaxed">
+                                Scegli tra lattine scorta, bottiglie in vetro scuro e bottiglia in alluminio bio.
+                            </p>
+
+                            <div class="mt-5 pt-4 border-t border-gold/20 w-full flex items-center justify-between text-xs">
+                                <span class="text-warmGray">Listino completo</span>
+                                <span class="px-3 py-1 rounded-xl bg-gold/20 border border-gold/40 text-goldLight font-bold">
+                                    16 Formati Disponibili
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEZIONE CATALOGO ==================== -->
+    <section id="catalogo" class="py-16 sm:py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Intestazione Catalogo -->
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-widest text-gold">Produzione Propria</span>
+                <h2 class="font-serif text-3xl sm:text-5xl font-bold text-cream mt-2 mb-4">
+                    Il Nostro Catalogo Olio EVO Bio
+                </h2>
+                <p class="text-warmGray text-sm sm:text-base leading-relaxed">
+                    Scegli tra le nostre selezioni — <strong class="text-cream">Fruttato</strong>, <strong class="text-cream">Delicato Intenso</strong> e <strong class="text-cream">Delicato</strong> — disponibili in lattina, bottiglia di vetro o bottiglia di alluminio.
+                </p>
+            </div>
+
+            <!-- Barra Filtri Categoria -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mb-12" role="tablist" aria-label="Filtra per categoria">
+                <button type="button" onclick="setCategory('Tutti')" data-cat="Tutti"
+                        class="category-tab px-5 py-2.5 rounded-2xl text-sm font-bold transition-all cursor-pointer bg-gradient-to-r from-gold to-goldWarm text-earthDark shadow-lg">
+                    Tutti (16)
+                </button>
+                <button type="button" onclick="setCategory('Lattine')" data-cat="Lattine"
+                        class="category-tab px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer glass-panel text-cream hover:border-gold/50">
+                    Lattine (6)
+                </button>
+                <button type="button" onclick="setCategory('Bottiglie')" data-cat="Bottiglie"
+                        class="category-tab px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer glass-panel text-cream hover:border-gold/50">
+                    Bottiglie (9)
+                </button>
+                <button type="button" onclick="setCategory('Alluminio')" data-cat="Alluminio"
+                        class="category-tab px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer glass-panel text-cream hover:border-gold/50">
+                    Alluminio (1)
+                </button>
+            </div>
+
+            <!-- Griglia Prodotti -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Popolato dinamicamente via JavaScript -->
+            </div>
+
+            <!-- Nota spedizioni calcolate in base al peso -->
+            <div class="mt-12 glass-panel rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-gold/25">
+                <div class="flex items-start gap-3.5">
+                    <div class="w-10 h-10 rounded-xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-base font-bold text-cream">Spese di Spedizione</h3>
+                        <p class="text-xs sm:text-sm text-warmGray mt-0.5">
+                            Le spese di spedizione non sono incluse nel subtotale dei prodotti e vengono calcolate in base al peso complessivo dell'ordine.
+                        </p>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleCart(true)"
+                        class="px-4 py-2.5 rounded-xl bg-gold/20 hover:bg-gold/30 border border-gold/40 text-goldLight text-xs font-bold whitespace-nowrap transition-colors cursor-pointer">
+                    Apri Riepilogo Ordine
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEZIONE LA NOSTRA STORIA ==================== -->
+    <section id="storia" class="py-16 sm:py-24 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel rounded-3xl p-6 sm:p-10 lg:p-12">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    <!-- Pannello Valori & Identità -->
+                    <div class="lg:col-span-5">
+                        <div class="rounded-2xl bg-gradient-to-br from-oliveDark/65 via-earthDark/85 to-earthDark border border-gold/25 p-6 sm:p-8 shadow-2xl space-y-6">
+                            <div class="flex items-center justify-between border-b border-gold/20 pb-4">
+                                <div>
+                                    <p class="text-xs uppercase tracking-wider text-gold font-bold">Identità Aziendale</p>
+                                    <p class="font-serif text-lg sm:text-xl font-bold text-cream mt-0.5">
+                                        Azienda agricola bio Michele Colasuonno
+                                    </p>
+                                </div>
+                                <div class="w-12 h-12 rounded-2xl bg-gold/15 border border-gold/35 text-gold flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-award text-xl"></i>
+                                </div>
+                            </div>
+
+                            <div class="space-y-4">
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-oliveDark border border-gold/30 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-seedling text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-serif text-sm font-bold text-cream">Agricoltura Biologica Certificata</h3>
+                                        <p class="text-xs text-warmGray mt-0.5 leading-relaxed">
+                                            Coltivazione naturale nel pieno rispetto della biodiversità e dei ritmi degli ulivi pugliesi.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-oliveDark border border-gold/30 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-temperature-low text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-serif text-sm font-bold text-cream">Estrazione a Freddo</h3>
+                                        <p class="text-xs text-warmGray mt-0.5 leading-relaxed">
+                                            Frangitura rapida delle olive appena raccolte per custodire aroma, freschezza e polifenoli.
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-start gap-3.5">
+                                    <div class="w-9 h-9 rounded-xl bg-oliveDark border border-gold/30 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-shield-halved text-sm"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-serif text-sm font-bold text-cream">Confezionamento Protettivo</h3>
+                                        <p class="text-xs text-warmGray mt-0.5 leading-relaxed">
+                                            Lattine, bottiglie in vetro scuro e bottiglia in alluminio per preservare l'olio dalla luce.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Testo Storia -->
+                    <div class="lg:col-span-7">
+                        <span class="text-xs font-bold uppercase tracking-widest text-gold">La Nostra Storia</span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-cream mt-2 mb-6 leading-tight">
+                            Passione di Famiglia, Rispetto per la Terra Pugliese
+                        </h2>
+                        <p class="text-warmGray leading-relaxed mb-4 text-sm sm:text-base">
+                            L'<strong class="text-cream">Azienda agricola bio Michele Colasuonno</strong> nasce dall'amore per gli uliveti pugliesi e dalla scelta di coltivare secondo l'agricoltura biologica certificata, senza trattamenti chimici o pesticidi.
+                        </p>
+                        <p class="text-warmGray leading-relaxed mb-6 text-sm sm:text-base">
+                            Ogni fase — dalla cura degli alberi alla raccolta, fino alla molitura a freddo — viene seguita con attenzione per preservare i profumi autentici, le note aromatiche e le proprietà naturali dell'olio extravergine d'oliva.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-2xl bg-earthDark/60 border border-gold/20">
+                                <div class="flex items-center gap-2.5 text-gold font-bold text-sm mb-1">
+                                    <i class="fa-solid fa-droplet"></i>
+                                    <span>Molitura a Freddo</span>
+                                </div>
+                                <p class="text-xs text-warmGray leading-relaxed">
+                                    Lavorazione a temperatura controllata per mantenere inalterate proprietà organolettiche e polifenoli.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-earthDark/60 border border-gold/20">
+                                <div class="flex items-center gap-2.5 text-gold font-bold text-sm mb-1">
+                                    <i class="fa-solid fa-handshake"></i>
+                                    <span>Filiera Diretta</span>
+                                </div>
+                                <p class="text-xs text-warmGray leading-relaxed">
+                                    Ordini diretti senza intermediari con invio rapido del riepilogo su WhatsApp.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER COMPLETO ==================== -->
+    <footer id="contatti" class="glass-panel-strong border-t border-gold/25 pt-14 pb-10 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gold/20">
+                <!-- Colonna 1: Azienda -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-gold to-goldWarm text-earthDark flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <span class="font-serif text-lg font-bold text-cream leading-snug">
+                            Azienda agricola bio Michele Colasuonno
+                        </span>
+                    </div>
+                    <p class="text-sm text-warmGray leading-relaxed mb-4">
+                        Produzione e vendita diretta di Olio Extravergine d'Oliva Biologico in Puglia.
+                    </p>
+                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-oliveDark border border-gold/40 text-goldLight text-xs font-semibold">
+                        <i class="fa-brands fa-whatsapp text-emerald-400"></i> WhatsApp +393395622678
+                    </span>
+                </div>
+
+                <!-- Colonna 2: Spedizioni & Ordine -->
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-cream mb-4">Spedizioni e Ordini</h3>
+                    <ul class="space-y-2.5 text-sm text-warmGray">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-scale-balanced text-gold mt-1"></i>
+                            <span><strong class="text-cream">Spedizione a peso:</strong> le spese di spedizione non sono incluse e vengono calcolate in base al peso complessivo.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-box-open text-gold mt-1"></i>
+                            <span><strong class="text-cream">Imballaggi sicuri:</strong> confezionamento protetto per lattine e bottiglie.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 mt-1"></i>
+                            <span><strong class="text-cream">Invio diretto:</strong> compila il carrello e invia l'ordine tramite WhatsApp.</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Colonna 3: Contatti Diretti -->
+                <div>
+                    <h3 class="font-serif text-lg font-bold text-cream mb-4">Contatti Diretti</h3>
+                    <div class="space-y-3 text-sm text-warmGray">
+                        <p class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-location-dot text-gold w-4"></i>
+                            <span>Puglia, Italia — Azienda agricola bio Michele Colasuonno</span>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 w-4"></i>
+                            <a href="https://api.whatsapp.com/send?phone=393395622678" target="_top" rel="noopener noreferrer"
+                               class="text-cream hover:text-gold font-semibold transition-colors">
+                                WhatsApp +393395622678
+                            </a>
+                        </p>
+                        <p class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-certificate text-gold w-4"></i>
+                            <span>Olio Extravergine d'Oliva Biologico</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-warmGray gap-4">
+                <p>&copy; 2026 Azienda agricola bio Michele Colasuonno. Tutti i diritti riservati.</p>
+                <p>Azienda agricola bio Michele Colasuonno &bull; WhatsApp +393395622678</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== DRAWER CARRELLO LATERALE ==================== -->
+    <div id="cartOverlay" onclick="toggleCart(false)"
+         class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+
+    <aside id="cartDrawer" aria-label="Carrello e Riepilogo Ordine"
+           class="fixed top-0 right-0 h-full w-full max-w-lg glass-panel-strong border-l border-gold/30 z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+
+        <!-- Header Drawer -->
+        <div class="p-5 sm:p-6 border-b border-gold/20 flex items-center justify-between gap-3 shrink-0">
+            <div>
+                <h2 class="font-serif text-xl sm:text-2xl font-bold text-cream">Il Tuo Carrello</h2>
+                <p class="text-xs text-warmGray mt-0.5">Azienda agricola bio Michele Colasuonno</p>
+            </div>
+            <button type="button" onclick="toggleCart(false)" aria-label="Chiudi carrello"
+                    class="w-10 h-10 rounded-xl bg-white/5 hover:bg-white/15 border border-gold/25 text-cream flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Corpo Scrollabile Drawer -->
+        <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+            <!-- Lista Articoli -->
+            <div id="cartItemsContainer" class="space-y-3">
+                <!-- Popolato dinamicamente -->
+            </div>
+
+            <!-- Riepilogo Subtotale e Volume -->
+            <div class="rounded-2xl bg-earthDark/75 border border-gold/25 p-4 sm:p-5 space-y-3">
+                <div class="flex items-center justify-between text-sm text-warmGray">
+                    <span>Volume olio stimato:</span>
+                    <span id="cartTotalLiters" class="font-semibold text-cream">0,00 L</span>
+                </div>
+                <div class="flex items-center justify-between text-base font-bold text-cream pt-2 border-t border-gold/15">
+                    <span>Subtotale Prodotti:</span>
+                    <span id="cartSubtotal" class="text-xl text-gold font-serif">0,00 &euro;</span>
+                </div>
+                <div class="rounded-xl bg-oliveDark/70 border border-gold/30 p-3 text-xs text-goldLight leading-relaxed flex items-start gap-2.5">
+                    <i class="fa-solid fa-scale-balanced text-gold mt-0.5 shrink-0"></i>
+                    <span>
+                        <strong>Spedizione esclusa:</strong> le spese di spedizione non sono incluse e vengono calcolate in base al peso complessivo dell'ordine.
+                    </span>
+                </div>
+            </div>
+
+            <!-- Modulo Dati Cliente (SOLO Nome e Cognome, Indirizzo di Consegna, Note aggiuntive) -->
+            <div class="space-y-4">
+                <h3 class="font-serif text-lg font-bold text-cream border-b border-gold/20 pb-2">
+                    Dati per la Consegna
+                </h3>
+
+                <div>
+                    <label for="customerName" class="block text-xs font-semibold text-warmGray mb-1.5">
+                        Nome e Cognome <span class="text-gold">*</span>
+                    </label>
+                    <input type="text" id="customerName" oninput="syncWhatsAppLink()"
+                           placeholder="Es. Mario Rossi"
+                           class="w-full px-4 py-3 rounded-xl bg-earthDark/80 border border-gold/25 text-cream placeholder-warmGray/40 text-sm focus:outline-none focus:border-gold">
+                </div>
+
+                <div>
+                    <label for="customerAddress" class="block text-xs font-semibold text-warmGray mb-1.5">
+                        Indirizzo di Consegna <span class="text-gold">*</span>
+                    </label>
+                    <input type="text" id="customerAddress" oninput="syncWhatsAppLink()"
+                           placeholder="Es. Via Roma 15, 70121 Bari (BA)"
+                           class="w-full px-4 py-3 rounded-xl bg-earthDark/80 border border-gold/25 text-cream placeholder-warmGray/40 text-sm focus:outline-none focus:border-gold">
+                </div>
+
+                <div>
+                    <label for="customerNotes" class="block text-xs font-semibold text-warmGray mb-1.5">
+                        Note aggiuntive
+                    </label>
+                    <textarea id="customerNotes" rows="2" oninput="syncWhatsAppLink()"
+                              placeholder="Eventuali note per la consegna..."
+                              class="w-full px-4 py-3 rounded-xl bg-earthDark/80 border border-gold/25 text-cream placeholder-warmGray/40 text-sm focus:outline-none focus:border-gold resize-none"></textarea>
+                </div>
+            </div>
+
+            <!-- Messaggio di validazione -->
+            <div id="validationAlert" class="hidden rounded-xl bg-red-950/85 border border-red-400/50 p-3.5 text-xs text-red-100 flex items-start gap-2.5">
+                <i class="fa-solid fa-circle-exclamation text-red-300 mt-0.5 shrink-0"></i>
+                <span id="validationAlertText"></span>
+            </div>
+        </div>
+
+        <!-- Footer Drawer con Link WhatsApp reale -->
+        <div class="p-5 sm:p-6 border-t border-gold/25 bg-earthDark/90 shrink-0">
+            <a id="whatsappOrderLink"
+               href="https://api.whatsapp.com/send?phone=393395622678"
+               target="_top"
+               rel="noopener noreferrer"
+               role="button"
+               onclick="handleWhatsAppClick(event)"
+               class="w-full inline-flex items-center justify-center gap-3 px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-emerald-500 hover:from-emerald-500 hover:to-emerald-400 text-white font-bold text-base shadow-xl transition-all">
+                <i class="fa-brands fa-whatsapp text-2xl"></i>
+                <span>Invia Ordine su WhatsApp</span>
+            </a>
+            <p class="text-[11px] text-center text-warmGray/80 mt-2.5">
+                Destinatario: Azienda agricola bio Michele Colasuonno (+393395622678)
+            </p>
+        </div>
+    </aside>
+
+    <!-- Toast Notifica Aggiunta -->
+    <div id="toastNotification"
+         class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="glass-panel-strong px-5 py-3 rounded-2xl border border-gold/50 text-cream text-sm font-semibold shadow-2xl flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-check text-gold"></i>
+            <span id="toastText">Prodotto aggiunto al carrello</span>
+        </div>
+    </div>
+
+    <!-- ==================== LOGICA JAVASCRIPT ==================== -->
+    <script>
+        // Illustrazione SVG su misura per differenziare Delicato, Delicato Intenso, Fruttato e Alluminio
+        function getProductSvgIllustration(product, isThumbnail = false) {
+            const profileStyles = {
+                "Delicato": {
+                    accent: "#fde047",
+                    secondary: "#bef264",
+                    canBody: "#3a3518",
+                    canBorder: "#fde047",
+                    bottleBody: "#292b14",
+                    bottleStroke: "#fde047",
+                    capColor: "#fef08a",
+                    labelFill: "rgba(44, 38, 16, 0.94)",
+                    badge: "DELICATO",
+                    motif: "delicato"
+                },
+                "Delicato Intenso": {
+                    accent: "#ea580c",
+                    secondary: "#10b981",
+                    canBody: "#132a22",
+                    canBorder: "#f97316",
+                    bottleBody: "#0f231c",
+                    bottleStroke: "#f97316",
+                    capColor: "#ea580c",
+                    labelFill: "rgba(14, 30, 24, 0.96)",
+                    badge: "INTENSO",
+                    motif: "intenso"
+                },
+                "Fruttato": {
+                    accent: "#84cc16",
+                    secondary: "#d4af37",
+                    canBody: "#243014",
+                    canBorder: "#84cc16",
+                    bottleBody: "#1b2610",
+                    bottleStroke: "#84cc16",
+                    capColor: "#84cc16",
+                    labelFill: "rgba(22, 30, 14, 0.94)",
+                    badge: "FRUTTATO",
+                    motif: "fruttato"
+                },
+                "Biologico": {
+                    accent: "#d4af37",
+                    secondary: "#f3e5ab",
+                    canBody: "#232818",
+                    canBorder: "#d4af37",
+                    bottleBody: "#2d312c",
+                    bottleStroke: "#e2e8f0",
+                    capColor: "#d4af37",
+                    labelFill: "#1e2219",
+                    badge: "100% BIO",
+                    motif: "bio"
+                }
+            };
+
+            const theme = profileStyles[product.profile] || profileStyles["Biologico"];
+            const shortFormat = product.format.replace(" litri", "L");
+            const sizeClass = isThumbnail
+                ? "w-11 h-11"
+                : "w-32 h-32 sm:w-36 sm:h-36 drop-shadow-[0_12px_20px_rgba(0,0,0,0.65)] transition-transform duration-500 group-hover:scale-105";
+
+            function renderLabelMotif(cx, cy, motif) {
+                if (motif === "delicato") {
+                    return `
+                        <path d="M${cx} ${cy - 6} C${cx - 5} ${cy - 1}, ${cx - 5} ${cy + 5}, ${cx} ${cy + 8} C${cx + 5} ${cy + 5}, ${cx + 5} ${cy - 1}, ${cx} ${cy - 6} Z" fill="${theme.accent}"/>
+                        <path d="M${cx} ${cy - 3} V${cy + 6}" stroke="#3a3518" stroke-width="1.1" stroke-linecap="round"/>
+                    `;
+                }
+                if (motif === "intenso") {
+                    return `
+                        <path d="M${cx - 8} ${cy + 5} Q${cx} ${cy - 5} ${cx + 8} ${cy + 5}" stroke="${theme.secondary}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="${cx - 4.5}" cy="${cy + 2.5}" rx="3.2" ry="4.4" transform="rotate(-18 ${cx - 4.5} ${cy + 2.5})" fill="${theme.accent}"/>
+                        <ellipse cx="${cx + 4.5}" cy="${cy + 2.5}" rx="3.2" ry="4.4" transform="rotate(18 ${cx + 4.5} ${cy + 2.5})" fill="${theme.secondary}"/>
+                    `;
+                }
+                return `
+                    <ellipse cx="${cx - 2}" cy="${cy + 2}" rx="3.8" ry="5" fill="${theme.accent}"/>
+                    <path d="M${cx + 1} ${cy - 4} C${cx + 6} ${cy - 6}, ${cx + 8} ${cy - 1}, ${cx + 2} ${cy + 1} Z" fill="${theme.secondary}"/>
+                `;
+            }
+
+            if (product.category === "Lattine") {
+                const is5L = product.liters >= 5;
+                const bodyY = is5L ? 32 : 42;
+                const bodyH = is5L ? 76 : 66;
+                return `
+                <svg viewBox="0 0 120 120" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M44 ${bodyY} V${bodyY - 10} C44 ${bodyY - 14}, 64 ${bodyY - 14}, 64 ${bodyY - 10} V${bodyY}" stroke="${theme.capColor}" stroke-width="3.5" stroke-linecap="round"/>
+                    <rect x="74" y="${bodyY - 7}" width="12" height="7" rx="2" fill="${theme.capColor}"/>
+                    <rect x="72" y="${bodyY - 9}" width="16" height="3" rx="1.5" fill="${theme.secondary}"/>
+                    <rect x="26" y="${bodyY}" width="68" height="${bodyH}" rx="8" fill="${theme.canBody}" stroke="${theme.canBorder}" stroke-width="2.6"/>
+                    <rect x="27.5" y="${bodyY + 1.5}" width="65" height="6" rx="3" fill="${theme.accent}" fill-opacity="0.32"/>
+                    <path d="M32 ${bodyY + 10} V${bodyY + bodyH - 6}" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-linecap="round"/>
+                    <rect x="35" y="${bodyY + 12}" width="50" height="${bodyH - 22}" rx="5" fill="${theme.labelFill}" stroke="${theme.accent}" stroke-width="1.8"/>
+                    ${renderLabelMotif(60, bodyY + 23, theme.motif)}
+                    <text x="60" y="${bodyY + bodyH - 21}" text-anchor="middle" fill="#f8f5ee" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="800">${shortFormat}</text>
+                    <text x="60" y="${bodyY + bodyH - 12}" text-anchor="middle" fill="${theme.accent}" font-family="Plus Jakarta Sans, sans-serif" font-size="6.8" font-weight="800" letter-spacing="0.6">${theme.badge}</text>
+                </svg>`;
+            }
+
+            if (product.category === "Alluminio") {
+                return `
+                <svg viewBox="0 0 120 120" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <rect x="52" y="14" width="16" height="8" rx="2.5" fill="#d4af37"/>
+                    <rect x="54" y="22" width="12" height="14" fill="#3a3d38" stroke="#cbd5e1" stroke-width="1.8"/>
+                    <path d="M54 36 C44 40, 40 46, 40 54 V102 C40 106, 43 109, 47 109 H73 C77 109, 80 106, 80 102 V54 C80 46, 76 40, 66 36 Z" fill="#2d312c" stroke="#e2e8f0" stroke-width="2.2"/>
+                    <path d="M46 52 V102" stroke="rgba(255,255,255,0.38)" stroke-width="3" stroke-linecap="round"/>
+                    <rect x="42" y="58" width="36" height="36" rx="4" fill="#1e2219" stroke="#d4af37" stroke-width="1.6"/>
+                    ${renderLabelMotif(60, 69, "bio")}
+                    <text x="60" y="85" text-anchor="middle" fill="#f8f5ee" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="800">${shortFormat}</text>
+                    <text x="60" y="92" text-anchor="middle" fill="#f3e5ab" font-family="Plus Jakarta Sans, sans-serif" font-size="5.5" font-weight="700">ALLUMINIO BIO</text>
+                </svg>`;
+            }
+
+            const scaleMap = { 0.75: 1.0, 0.50: 0.90, 0.25: 0.78 };
+            const s = scaleMap[product.liters] || 0.92;
+            const translateY = (1 - s) * 112;
+
+            return `
+            <svg viewBox="0 0 120 120" class="${sizeClass}" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <g transform="translate(${60 * (1 - s)}, ${translateY}) scale(${s})">
+                    <rect x="53" y="10" width="14" height="11" rx="2" fill="${theme.capColor}"/>
+                    <line x1="53" y1="15.5" x2="67" y2="15.5" stroke="#18140e" stroke-width="1.3"/>
+                    <rect x="54.5" y="21" width="11" height="20" fill="${theme.bottleBody}" stroke="${theme.bottleStroke}" stroke-width="2"/>
+                    <rect x="54.5" y="34" width="11" height="4" fill="${theme.secondary}" fill-opacity="0.75"/>
+                    <path d="M54.5 41 C45 45, 42 51, 42 58 V105 C42 108.5, 44.5 111, 48 111 H72 C75.5 111, 78 108.5, 78 105 V58 C78 51, 75 45, 65.5 41 Z" fill="${theme.bottleBody}" stroke="${theme.bottleStroke}" stroke-width="2.3"/>
+                    <path d="M47 56 V103" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-linecap="round"/>
+                    <rect x="44" y="59" width="32" height="40" rx="3.5" fill="${theme.labelFill}" stroke="${theme.accent}" stroke-width="1.8"/>
+                    ${renderLabelMotif(60, 70, theme.motif)}
+                    <text x="60" y="88" text-anchor="middle" fill="#f8f5ee" font-family="Plus Jakarta Sans, sans-serif" font-size="9" font-weight="800">${shortFormat}</text>
+                    <text x="60" y="95.5" text-anchor="middle" fill="${theme.accent}" font-family="Plus Jakarta Sans, sans-serif" font-size="5.8" font-weight="800" letter-spacing="0.4">${theme.badge}</text>
+                </g>
+            </svg>`;
+        }
+
+        // Catalogo completo dei 16 prodotti con Art.nr, nome, formato e prezzi aggiornati
+        const products = [
+            { id: 1, artNr: "Art. 1", name: "Olio bio fruttato (lattina)", category: "Lattine", format: "5 litri", liters: 5.0, price: 60, profile: "Fruttato", description: "Olio extravergine biologico fruttato in lattina scorta da 5 litri." },
+            { id: 2, artNr: "Art. 2", name: "Olio bio delicato intenso (lattina)", category: "Lattine", format: "5 litri", liters: 5.0, price: 60, profile: "Delicato Intenso", description: "Olio extravergine biologico delicato intenso in lattina da 5 litri." },
+            { id: 3, artNr: "Art. 3", name: "Olio bio delicato (lattina)", category: "Lattine", format: "5 litri", liters: 5.0, price: 60, profile: "Delicato", description: "Olio extravergine biologico delicato in lattina da 5 litri." },
+            { id: 4, artNr: "Art. 4", name: "Olio bio fruttato (lattina)", category: "Lattine", format: "3 litri", liters: 3.0, price: 38, profile: "Fruttato", description: "Olio extravergine biologico fruttato in lattina da 3 litri." },
+            { id: 5, artNr: "Art. 5", name: "Olio bio delicato intenso (lattina)", category: "Lattine", format: "3 litri", liters: 3.0, price: 38, profile: "Delicato Intenso", description: "Olio extravergine biologico delicato intenso in lattina da 3 litri." },
+            { id: 6, artNr: "Art. 6", name: "Olio bio delicato (lattina)", category: "Lattine", format: "3 litri", liters: 3.0, price: 38, profile: "Delicato", description: "Olio extravergine biologico delicato in lattina da 3 litri." },
+            { id: 7, artNr: "Art. 7", name: "Olio bio fruttato (bottiglia)", category: "Bottiglie", format: "0,75 litri", liters: 0.75, price: 12, profile: "Fruttato", description: "Olio extravergine biologico fruttato in bottiglia da 0,75 litri." },
+            { id: 8, artNr: "Art. 8", name: "Olio bio delicato intenso (bottiglia)", category: "Bottiglie", format: "0,75 litri", liters: 0.75, price: 12, profile: "Delicato Intenso", description: "Olio extravergine biologico delicato intenso in bottiglia da 0,75 litri." },
+            { id: 9, artNr: "Art. 9", name: "Olio bio delicato (bottiglia)", category: "Bottiglie", format: "0,75 litri", liters: 0.75, price: 12, profile: "Delicato", description: "Olio extravergine biologico delicato in bottiglia da 0,75 litri." },
+            { id: 10, artNr: "Art. 10", name: "Olio bio fruttato (bottiglia)", category: "Bottiglie", format: "0,50 litri", liters: 0.50, price: 8, profile: "Fruttato", description: "Olio extravergine biologico fruttato in bottiglia da 0,50 litri." },
+            { id: 11, artNr: "Art. 11", name: "Olio bio delicato intenso (bottiglia)", category: "Bottiglie", format: "0,50 litri", liters: 0.50, price: 8, profile: "Delicato Intenso", description: "Olio extravergine biologico delicato intenso in bottiglia da 0,50 litri." },
+            { id: 12, artNr: "Art. 12", name: "Olio bio delicato (bottiglia)", category: "Bottiglie", format: "0,50 litri", liters: 0.50, price: 8, profile: "Delicato", description: "Olio extravergine biologico delicato in bottiglia da 0,50 litri." },
+            { id: 13, artNr: "Art. 13", name: "Olio bio fruttato (bottiglia)", category: "Bottiglie", format: "0,25 litri", liters: 0.25, price: 6, profile: "Fruttato", description: "Olio extravergine biologico fruttato in bottiglia da 0,25 litri." },
+            { id: 14, artNr: "Art. 14", name: "Olio bio delicato intenso (bottiglia)", category: "Bottiglie", format: "0,25 litri", liters: 0.25, price: 6, profile: "Delicato Intenso", description: "Olio extravergine biologico delicato intenso in bottiglia da 0,25 litri." },
+            { id: 15, artNr: "Art. 15", name: "Olio bio delicato (bottiglia)", category: "Bottiglie", format: "0,25 litri", liters: 0.25, price: 6, profile: "Delicato", description: "Olio extravergine biologico delicato in bottiglia da 0,25 litri." },
+            { id: 16, artNr: "Art. 16", name: "Olio bio (bottiglia di alluminio)", category: "Alluminio", format: "0,50 litri", liters: 0.50, price: 8, profile: "Biologico", description: "Olio extravergine biologico in bottiglia di alluminio da 0,50 litri." }
+        ];
+
+        let activeCategory = 'Tutti';
+        let cart = [];
+        let toastTimeout = null;
+
+        function formatEuro(value) {
+            return value.toFixed(2).replace('.', ',') + ' \u20AC';
+        }
+
+        function formatLiters(value) {
+            return value.toFixed(2).replace('.', ',') + ' L';
+        }
+
+        function setCategory(category) {
+            activeCategory = category;
+            document.querySelectorAll('.category-tab').forEach(btn => {
+                const isSelected = btn.getAttribute('data-cat') === category;
+                if (isSelected) {
+                    btn.className = "category-tab px-5 py-2.5 rounded-2xl text-sm font-bold transition-all cursor-pointer bg-gradient-to-r from-gold to-goldWarm text-earthDark shadow-lg";
+                } else {
+                    btn.className = "category-tab px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer glass-panel text-cream hover:border-gold/50";
+                }
+            });
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const filtered = activeCategory === 'Tutti'
+                ? products
+                : products.filter(p => p.category === activeCategory);
+
+            grid.innerHTML = filtered.map(product => {
+                const inCart = cart.find(item => item.product.id === product.id);
+                const qtyInCart = inCart ? inCart.qty : 0;
+
+                return `
+                <article class="glass-card rounded-3xl overflow-hidden flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[4/3] overflow-hidden bg-gradient-to-b from-oliveDark/55 via-earthDark/80 to-earthDark flex items-center justify-center p-4 border-b border-gold/15">
+                            <div class="w-32 h-32 rounded-full bg-gold/10 blur-2xl absolute pointer-events-none"></div>
+                            <div class="relative z-10 flex items-center justify-center">
+                                ${getProductSvgIllustration(product, false)}
+                            </div>
+
+                            <div class="absolute top-3 left-3 flex items-center gap-1.5 z-20">
+                                <span class="px-2.5 py-1 rounded-xl bg-earthDark/90 border border-gold/35 text-goldLight text-[11px] font-bold">
+                                    ${product.artNr}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-xl bg-oliveDark/90 border border-gold/30 text-cream text-[11px] font-semibold">
+                                    ${product.category}
+                                </span>
+                            </div>
+
+                            <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between z-20">
+                                <span class="px-3 py-1 rounded-xl bg-gold text-earthDark text-xs font-extrabold shadow">
+                                    ${product.format}
+                                </span>
+                                ${qtyInCart > 0 ? `
+                                    <span class="px-2.5 py-1 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow">
+                                        Nel carrello: ${qtyInCart}
+                                    </span>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <div class="p-5">
+                            <span class="text-[11px] uppercase tracking-wider text-gold font-bold">
+                                Selezione ${product.profile}
+                            </span>
+                            <h3 class="font-serif text-lg font-bold text-cream mt-1 leading-snug">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-warmGray mt-2 leading-relaxed">
+                                ${product.description}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-3 border-t border-gold/15 flex items-center justify-between gap-3">
+                        <div>
+                            <span class="block text-[11px] text-warmGray">Prezzo</span>
+                            <span class="font-serif text-2xl font-bold text-gold">${formatEuro(product.price)}</span>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            ${qtyInCart > 0 ? `
+                                <div class="inline-flex items-center rounded-xl bg-earthDark/90 border border-gold/35 p-1">
+                                    <button type="button" onclick="updateQuantity(${product.id}, -1)" aria-label="Riduci quantità"
+                                            class="w-8 h-8 rounded-lg hover:bg-white/10 text-cream font-bold flex items-center justify-center cursor-pointer">
+                                        <i class="fa-solid fa-minus text-xs"></i>
+                                    </button>
+                                    <span class="w-7 text-center text-sm font-bold text-cream">${qtyInCart}</span>
+                                    <button type="button" onclick="updateQuantity(${product.id}, 1)" aria-label="Aumenta quantità"
+                                            class="w-8 h-8 rounded-lg hover:bg-white/10 text-cream font-bold flex items-center justify-center cursor-pointer">
+                                        <i class="fa-solid fa-plus text-xs"></i>
+                                    </button>
+                                </div>
+                            ` : `
+                                <button type="button" onclick="addToCart(${product.id})"
+                                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-gold to-goldWarm text-earthDark font-bold text-xs sm:text-sm shadow-md hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    <span>Aggiungi</span>
+                                </button>
+                            `}
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.product.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ product, qty: 1 });
+            }
+
+            hideValidationAlert();
+            renderProducts();
+            renderCart();
+            showToast(`Aggiunto: ${product.name} (${product.format})`);
+        }
+
+        function updateQuantity(productId, delta) {
+            const index = cart.findIndex(item => item.product.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+
+            hideValidationAlert();
+            renderProducts();
+            renderCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.product.id !== productId);
+            hideValidationAlert();
+            renderProducts();
+            renderCart();
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const badge = document.getElementById('headerCartBadge');
+            const subtotalEl = document.getElementById('cartSubtotal');
+            const litersEl = document.getElementById('cartTotalLiters');
+
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            badge.textContent = totalItems;
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="rounded-2xl bg-earthDark/60 border border-gold/20 p-8 text-center">
+                        <i class="fa-solid fa-basket-shopping text-3xl text-gold/50 mb-3"></i>
+                        <p class="font-serif text-lg font-bold text-cream">Il tuo carrello è vuoto</p>
+                        <p class="text-xs text-warmGray mt-1">
+                            Seleziona uno o più formati dal catalogo per preparare il tuo ordine WhatsApp.
+                        </p>
+                    </div>
+                `;
+                subtotalEl.textContent = formatEuro(0);
+                litersEl.textContent = formatLiters(0);
+                syncWhatsAppLink();
+                return;
+            }
+
+            let subtotal = 0;
+            let totalLiters = 0;
+
+            container.innerHTML = cart.map(item => {
+                const lineTotal = item.product.price * item.qty;
+                subtotal += lineTotal;
+                totalLiters += item.product.liters * item.qty;
+
+                return `
+                <div class="rounded-2xl bg-earthDark/75 border border-gold/20 p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-b from-oliveDark/60 to-earthDark border border-gold/25 flex items-center justify-center shrink-0">
+                            ${getProductSvgIllustration(item.product, true)}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] text-gold font-bold">${item.product.artNr} &bull; ${item.product.format}</p>
+                            <h4 class="font-serif text-sm font-bold text-cream truncate">${item.product.name}</h4>
+                            <p class="text-xs text-warmGray mt-0.5">
+                                ${formatEuro(item.product.price)} cad. &bull; <strong class="text-goldLight">${formatEuro(lineTotal)}</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button type="button" onclick="updateQuantity(${item.product.id}, -1)" aria-label="Diminuisci"
+                                class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 border border-gold/25 text-cream text-xs flex items-center justify-center cursor-pointer">
+                            <i class="fa-solid fa-minus"></i>
+                        </button>
+                        <span class="w-6 text-center text-xs font-bold text-cream">${item.qty}</span>
+                        <button type="button" onclick="updateQuantity(${item.product.id}, 1)" aria-label="Aumenta"
+                                class="w-7 h-7 rounded-lg bg-white/5 hover:bg-white/15 border border-gold/25 text-cream text-xs flex items-center justify-center cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                        <button type="button" onclick="removeFromCart(${item.product.id})" aria-label="Elimina prodotto"
+                                class="w-7 h-7 rounded-lg bg-red-950/60 hover:bg-red-900/80 border border-red-400/30 text-red-200 text-xs flex items-center justify-center ml-1 cursor-pointer">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+                `;
+            }).join('');
+
+            subtotalEl.textContent = formatEuro(subtotal);
+            litersEl.textContent = formatLiters(totalLiters);
+            syncWhatsAppLink();
+        }
+
+        // Costruisce e aggiorna in tempo reale l'href del link WhatsApp verso 393395622678
+        function syncWhatsAppLink() {
+            const linkEl = document.getElementById('whatsappOrderLink');
+            if (!linkEl) return;
+
+            const name = document.getElementById('customerName').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+            const notes = document.getElementById('customerNotes').value.trim();
+
+            const emojiCart = String.fromCodePoint(0x1F6D2);
+            const emojiBox = String.fromCodePoint(0x1F4E6);
+            const emojiEuro = String.fromCodePoint(0x1F4B6);
+            const emojiUser = String.fromCodePoint(0x1F464);
+            const emojiPin = String.fromCodePoint(0x1F4CD);
+            const emojiChat = String.fromCodePoint(0x1F4AC);
+
+            let subtotal = 0;
+            let totalLiters = 0;
+
+            const lines = [
+                `${emojiCart} *NUOVO ORDINE - AZIENDA AGRICOLA BIO MICHELE COLASUONNO*`,
+                "",
+                `${emojiBox} *Prodotti richiesti:*`
+            ];
+
+            cart.forEach(item => {
+                const rowTotal = item.product.price * item.qty;
+                subtotal += rowTotal;
+                totalLiters += item.product.liters * item.qty;
+                lines.push(`- ${item.qty}x ${item.product.name} [${item.product.format}] (${item.product.artNr}) = ${formatEuro(rowTotal)}`);
+            });
+
+            lines.push("");
+            lines.push(`${emojiEuro} *Subtotale prodotti:* ${formatEuro(subtotal)}`);
+            lines.push(`Volume olio stimato: ${formatLiters(totalLiters)}`);
+            lines.push(`Spese di spedizione: escluse (calcolate in base al peso)`);
+            lines.push("");
+            lines.push(`${emojiUser} *Nome e Cognome:* ${name || '-'}`);
+            lines.push(`${emojiPin} *Indirizzo di Consegna:* ${address || '-'}`);
+
+            if (notes) {
+                lines.push(`${emojiChat} *Note aggiuntive:* ${notes}`);
+            }
+
+            const messageText = lines.join("\n").normalize('NFC');
+            const encodedText = encodeURIComponent(messageText);
+
+            linkEl.href = `https://api.whatsapp.com/send?phone=393395622678&text=${encodedText}`;
+        }
+
+        function handleWhatsAppClick(event) {
+            syncWhatsAppLink();
+
+            const name = document.getElementById('customerName').value.trim();
+            const address = document.getElementById('customerAddress').value.trim();
+
+            if (cart.length === 0) {
+                event.preventDefault();
+                showValidationAlert("Il carrello è vuoto: aggiungi almeno un prodotto prima di inviare l'ordine su WhatsApp.");
+                return;
+            }
+
+            if (!name || !address) {
+                event.preventDefault();
+                showValidationAlert("Inserisci sia Nome e Cognome sia l'Indirizzo di Consegna prima di procedere su WhatsApp.");
+                return;
+            }
+
+            hideValidationAlert();
+        }
+
+        function showValidationAlert(message) {
+            const box = document.getElementById('validationAlert');
+            const text = document.getElementById('validationAlertText');
+            text.textContent = message;
+            box.classList.remove('hidden');
+        }
+
+        function hideValidationAlert() {
+            const box = document.getElementById('validationAlert');
+            box.classList.add('hidden');
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById('cartOverlay');
+            const drawer = document.getElementById('cartDrawer');
+
+            if (open) {
+                overlay.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                });
+                document.body.style.overflow = 'hidden';
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+                document.body.style.overflow = '';
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toastNotification');
+            const toastText = document.getElementById('toastText');
+            toastText.textContent = message;
+
+            toast.classList.remove('opacity-0', 'translate-y-4');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4');
+            }, 2400);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderCart();
+            syncWhatsAppLink();
+        });
+    </script>
+</body>
+</html>
